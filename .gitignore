@@ -1,0 +1,77 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account*.json
+.aws/
+.azure/
+.gcloud/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# JavaScript / frontend
+node_modules/
+.npm/
+.vite/
+coverage/
+.next/
+out/
+
+# GIS / CAD / scientific temp and cache files
+*.aux.xml
+*.ovr
+*.qmd
+*.gpkg-wal
+*.gpkg-shm
+*.las
+*.laz
+*.copc.laz
+*.tif
+*.tiff
+*.vrt
+*.asc
+*.grd
+*.nc
+*.hdf
+*.h5
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.sqlite-wal
+*.sqlite-shm
+
+# Keep data directory documentation, manifests, and placeholders only.
+data/raw/**
+!data/raw/README.md
+data/processed/**
+!data/processed/README.md
+data/external/**
+!data/external/README.md
+!data/**/.gitkeep

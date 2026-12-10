@@ -1,0 +1,44 @@
+name: Feature or research task
+description: Propose a scoped engineering, research, or documentation task.
+title: "[Task]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / research question
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome / deliverable
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Required data, tools, and dependencies
+    validations:
+      required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: Acceptance criteria / validation plan
+    validations:
+      required: true
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Workstream
+      options:
+        - Frontend
+        - Backend / API
+        - Hydrology
+        - Geospatial processing
+        - Flood modelling
+        - Data governance
+        - Testing / validation
+        - Documentation
+    validations:
+      required: true

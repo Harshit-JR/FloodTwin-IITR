@@ -1,0 +1,37 @@
+name: Initial proposal PR policy
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  validate-initial-proposal:
+    name: Validate initial proposal PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restrict explicitly marked initial proposals to README.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$BASE_BRANCH" != "main" ]]; then
+            echo "PR targets contributor / topic branch '$BASE_BRANCH'; no initial-proposal restriction applies."
+            exit 0
+          fi
+          if [[ "$PR_TITLE" != \[Initial\ Proposal\]* ]]; then
+            echo "No [Initial Proposal] title prefix; mentor promotion PRs and other reviewed main PRs are allowed."
+            exit 0
+          fi
+          files="$(gh api "repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" --jq '.[].filename')"
+          if [[ "$files" != "README.md" ]]; then
+            echo "An [Initial Proposal] PR targeting main must change only README.md."
+            echo "Changed files: ${files:-<none>}"
+            exit 1
+          fi
+          echo "Initial proposal PR correctly changes only README.md."
